@@ -97,7 +97,7 @@ clicking a button.
 
 <xmp highlight="js">
 const connectButton = document.getElementById("connect");
-connectButton.addEventListener('click', () => {
+connectButton.addEventListener('click', async () => {
   try {
     const port = await navigator.serial.requestPort();
     // Continue connecting to the device attached to |port|.
