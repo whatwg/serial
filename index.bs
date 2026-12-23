@@ -1237,6 +1237,7 @@ The {{SerialPort/forget()}} method steps are:
 
 1.  If the user agent can't perform this action (e.g. permission was granted by
     administrator policy), return [=a promise resolved with=] `undefined`.
+1.  Let |promise| be [=a new promise=].
 1.  Run the following steps [=in parallel=]:
     1.  Set [=this=].{{SerialPort/[[state]]}} to `"forgetting"`.
     1.  Remove [=this=] from the sequence of serial ports on the system which
