@@ -987,15 +987,15 @@ The {{SerialPort/setSignals()}} method steps are:
         the "break" signal on the serial port.
 
         Note: The "break" signal is typically implemented as an in-band signal
-        by holding the transmit line at the "mark" voltage and thus prevents
+        by holding the transmit line in the "space" state and thus prevents
         data transmission for as long as it remains asserted.
     1.  If the operating system fails to change the state of any of these
         signals for any reason, [=queue a global task=] on the [=relevant global
         object=] of [=this=] using the [=serial port task source=] to reject
         |promise| with a "{{NetworkError}}" {{DOMException}}.
-    1.  [=Queue a global task=] on the [=relevant global object=] of [=this=]
-        using the [=serial port task source=] to [=resolve=] |promise| with
-        `undefined`.
+    1.  Otherwise, [=queue a global task=] on the [=relevant global object=] of
+        [=this=] using the [=serial port task source=] to [=resolve=] |promise|
+        with `undefined`.
 1.  Return |promise|.
 
 </div>
