@@ -512,10 +512,13 @@ The {{SerialPort/open()}} method steps are:
 1.  Perform the following steps [=in parallel=].
     1.  Invoke the operating system to open the serial port using the connection
         parameters (or their defaults) specified in |options|.
-    1.  If this fails for any reason, [=queue a global task=] on the [=relevant
-        global object=] of [=this=] using the [=serial port task source=] to
-        [=reject=] |promise| with a "{{NetworkError}}" {{DOMException}} and
-        abort these steps.
+    1.  If this fails for any reason:
+        1.  [=Queue a global task=] on the [=relevant global object=] of
+            [=this=] using the [=serial port task source=] to run these steps:
+            1.  If [=this=].{{SerialPort/[[state]]}} is `"opening"`, set
+                [=this=].{{SerialPort/[[state]]}} to `"closed"`.
+            1.  [=Reject=] |promise| with a "{{NetworkError}}" {{DOMException}}.
+        1.  Abort these steps.
     1.  Set [=this=].{{SerialPort/[[state]]}} to `"opened"`.
     1.  Set [=this=].{{SerialPort/[[bufferSize]]}} to
         |options|["{{SerialOptions/bufferSize}}"].
