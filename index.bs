@@ -993,9 +993,9 @@ The {{SerialPort/setSignals()}} method steps are:
         signals for any reason, [=queue a global task=] on the [=relevant global
         object=] of [=this=] using the [=serial port task source=] to reject
         |promise| with a "{{NetworkError}}" {{DOMException}}.
-    1.  [=Queue a global task=] on the [=relevant global object=] of [=this=]
-        using the [=serial port task source=] to [=resolve=] |promise| with
-        `undefined`.
+    1.  Otherwise, [=queue a global task=] on the [=relevant global object=] of
+        [=this=] using the [=serial port task source=] to [=resolve=] |promise|
+        with `undefined`.
 1.  Return |promise|.
 
 </div>
