@@ -992,7 +992,8 @@ The {{SerialPort/setSignals()}} method steps are:
     1.  If the operating system fails to change the state of any of these
         signals for any reason, [=queue a global task=] on the [=relevant global
         object=] of [=this=] using the [=serial port task source=] to reject
-        |promise| with a "{{NetworkError}}" {{DOMException}}.
+        |promise| with a "{{NetworkError}}" {{DOMException}} and abort these
+        steps.
     1.  [=Queue a global task=] on the [=relevant global object=] of [=this=]
         using the [=serial port task source=] to [=resolve=] |promise| with
         `undefined`.
