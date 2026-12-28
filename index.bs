@@ -858,7 +858,7 @@ The {{SerialPort/writable}} getter steps are:
 1.  If [=this=].{{SerialPort/[[state]]}} is not `"opened"`, return `null`.
 1.  If [=this=].{{SerialPort/[[writeFatal]]}} is `true`, return `null`.
 1.  Let |stream| be a [=new=] {{WritableStream}}.
-1.  Let |signal| be |stream|'s [=WritableStream/signal=].
+1.  Let |signal| be `null`.
 1.  Let |writeAlgorithm| be the following steps, given |chunk|:
     1.  Let |promise| be [=a new promise=].
     1.  Assert: |signal| is not [=AbortSignal/aborted=].
@@ -931,6 +931,7 @@ The {{SerialPort/writable}} getter steps are:
     [=this=].{{SerialPort/[[bufferSize]]}}, and
     [=WritableStream/set up/sizeAlgorithm=] set to a byte-counting size
     algorithm.
+1.  Set |signal| to |stream|'s [=WritableStream/signal=].
 1.  [=AbortSignal/Add=] the following abort steps to |signal|:
     1.  Cause any invocation of the operating system to write to the port to
         return as soon as possible no matter how much data has been written.
