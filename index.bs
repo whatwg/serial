@@ -131,8 +131,8 @@ The {{Serial/requestPort()}} method steps are:
             [=reject=] |promise| with a {{TypeError}} and return |promise|.
         1.  If |filter|["{{SerialPortFilter/usbProductId}}"] is present,
             [=reject=] |promise| with a {{TypeError}} and return |promise|.
-    1.  If |filter|["{{SerialPortFilter/usbVendorId}}"] is not present,
-        [=reject=] |promise| with a {{TypeError}} and return |promise|.
+    1.  Otherwise, if |filter|["{{SerialPortFilter/usbVendorId}}"] is not
+        present, [=reject=] |promise| with a {{TypeError}} and return |promise|.
 
         Note: This check implements the combined rule that a
         {{SerialPortFilter}} cannot be empty and if
