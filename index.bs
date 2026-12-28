@@ -715,10 +715,12 @@ async function readWithTimeout(port, timeout) {
   const timer = setTimeout(() => {
     reader.releaseLock();
   }, timeout);
-  const result = await reader.read();
-  clearTimeout(timer);
-  reader.releaseLock();
-  return result;
+  try {
+    return await reader.read();
+  } finally {
+    clearTimeout(timer);
+    reader.releaseLock();
+  }
 }
 </xmp>
 
