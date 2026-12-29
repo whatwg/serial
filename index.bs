@@ -1226,7 +1226,7 @@ The {{SerialPort/close()}} method steps are:
 ## <dfn method for="SerialPort">forget()</dfn> method ## {#forget-method}
 
 <div class="example" id="example-forget">
-It is posssible to voluntarily revoke a permission to a serial port that was
+It is possible to voluntarily revoke a permission to a serial port that was
 granted by a user.
 
 <xmp highlight="js">
