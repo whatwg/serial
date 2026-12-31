@@ -549,7 +549,7 @@ dictionary SerialOptions {
     communication should be established.
 
     Note: {{SerialOptions/baudRate}} is the only <span class="allow-2119">required</span> member of this
-    dictionary. While there are common default for other connection parameters
+    dictionary. While there are common defaults for other connection parameters
     it is important for developers to consider and consult with the
     documentation for devices they intend to connect to determine the correct
     values. While some values are common there is no standard baud rate.
